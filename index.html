@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Lumen Studio — A quiet architecture of light and glass." />
+<title>Immerse Yourself — Lumen Studio</title>
+
+<!-- Import Map Polyfill for older browser support -->
+<script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" /></noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading experience">
+  <div class="preloader-text">
+    <span>Composing…</span>
+    <div class="preloader-bar" aria-hidden="true"></div>
+  </div>
+</div>
+
+<div class="webgl-fallback" id="webglFallback" role="alert">
+  <div class="webgl-fallback-inner">
+    <h2>WebGL isn’t available</h2>
+    <p>This experience needs WebGL to render the 3D scene. Please try a modern browser like Chrome, Firefox, Safari, or Edge — or disable hardware-acceleration blockers.</p>
+  </div>
+</div>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <a href="#" class="logo" aria-label="Lumen Studio — home">
+    <span class="logo-mark" aria-hidden="true"></span>
+    <span>Lumen&nbsp;/&nbsp;Studio</span>
+  </a>
+  <div class="nav-links">
+    <a href="#sectionTwo">Work</a>
+    <a href="#sectionRecognition">Recognition</a>
+    <a href="#sectionThree">Studio</a>
+    <a href="#footerCta">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-pill" aria-label="View index">Index ↗</a>
+  </div>
+</nav>
+
+<div id="canvas-container" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="transition-labels" id="transitionLabels" aria-hidden="true">
+  <div class="trans-label">transmitting ▸ 0.002s</div>
+  <div class="trans-label">▹ refracting light</div>
+  <div class="trans-label">signal.locked</div>
+  <div class="trans-label">◦ phase shift</div>
+  <div class="trans-label">◂ channel.open</div>
+</div>
+
+<main id="main-content" class="sections-wrapper">
+  <section class="hero" id="sectionHero" aria-labelledby="heroTitle">
+    <div class="eyebrow">Refractive Study 01 — 2026</div>
+    <h1 id="heroTitle">
+      <div class="word"><span>Immerse</span></div><br/>
+      <div class="word"><span>yourself</span></div>
+    </h1>
+    <p class="desc">
+      A quiet architecture of light and glass. Step through a calmer frequency
+      where form dissolves into atmosphere, and atmosphere into feeling.
+    </p>
+    <div class="cta-row">
+      <button class="btn btn-primary" type="button" aria-label="Enter the immersive space">
+        Enter the space
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="btn btn-ghost" type="button" aria-label="Read the manifesto">Read the manifesto</button>
+    </div>
+  </section>
+
+  <section class="section-two" id="sectionTwo" aria-labelledby="s2Title">
+    <div class="section-two-inner">
+      <div class="section-two-left" data-reveal>
+        <div class="s2-meta">
+          <span class="s2-meta-line" aria-hidden="true"></span>
+          <span>Chapter 02</span>
+          <span class="s2-meta-index">N° 014</span>
+        </div>
+        <div class="s2-big-number" aria-hidden="true">02</div>
+        <h2 class="s2-title" id="s2Title">Where light<br/>becomes <em>language</em></h2>
+        <p class="s2-body">
+          Every surface is a conversation between material and intention.
+          We shape glass not to contain light, but to let it speak —
+          bending through angles that reveal what the eye usually overlooks.
+        </p>
+        <p class="s2-body">
+          The threads you see are not decoration. They are structure —
+          the invisible architecture that holds atmosphere together.
+        </p>
+        <div class="s2-divider"><span>Field Data</span></div>
+        <div class="s2-mini-stats" role="list">
+          <div class="s2-mini-stat" role="listitem">
+            <div class="label">Wavelength</div>
+            <div class="value">532<em>nm</em></div>
+          </div>
+          <div class="s2-mini-stat" role="listitem">
+            <div class="label">Coherence</div>
+            <div class="value">98<em>%</em></div>
+          </div>
+          <div class="s2-mini-stat" role="listitem">
+            <div class="label">Field</div>
+            <div class="value" aria-label="infinite">∞</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-two-right" data-reveal data-delay="0.2">
+        <div class="bento">
+          <article class="card card-1" data-card data-reveal-stagger>
+            <span class="card-corner" aria-hidden="true">LUMEN&nbsp;/&nbsp;001</span>
+            <div class="card-head">
+              <span class="card-index">01 / REFRACTION</span>
+              <span class="card-status"><span class="dot" aria-hidden="true"></span>Active</span>
+            </div>
+            <div>
+              <h3 class="card-title">Light bends through <em>layered</em> glass</h3>
+              <p class="card-body">
+                Spectral threads split at every surface boundary. Each pane
+                is calibrated to a specific wavelength — turning transmission
+                into translation.
+              </p>
+            </div>
+            <div class="card-visual">
+              <div class="waveform" id="waveform1" aria-hidden="true"></div>
+            </div>
+          </article>
+          <article class="card card-2" data-card data-reveal-stagger>
+            <div class="card-head">
+              <span class="card-index">02</span>
+              <span class="card-status"><span class="dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <div>
+              <h3 class="card-title">Resonance</h3>
+              <p class="card-body" style="font-size:12px;">
+                Form vibrates at frequencies felt before seen.
+              </p>
+            </div>
+            <div class="card-visual">
+              <div class="freq-grid" id="freqGrid" aria-hidden="true"></div>
+            </div>
+          </article>
+          <article class="card card-3" data-card data-reveal-stagger>
+            <div class="card-head">
+              <span class="card-index">03</span>
+            </div>
+            <div>
+              <h3 class="card-title">Transmission</h3>
+              <div class="ior-value" aria-label="Index of refraction 1.480">1.480<span class="unit">IoR</span></div>
+            </div>
+          </article>
+          <article class="card card-4" data-card data-reveal-stagger>
+            <div class="card-head">
+              <span class="card-index">04 / SILENCE</span>
+              <span class="card-status"><span class="dot" aria-hidden="true"></span>Streaming…</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+              <div style="flex:1; min-width:200px;">
+                <h3 class="card-title" style="margin-bottom:4px;">The space between</h3>
+                <p class="card-body" style="margin:0;">
+                  Where understanding settles — the quiet architecture of pause.
+                </p>
+              </div>
+              <div class="timeline" style="flex:1.2; min-width:280px;" aria-hidden="true">
+                <div class="timeline-node active">
+                  <span class="dot"></span><span class="label">Signal</span>
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-node active">
+                  <span class="dot"></span><span class="label">Refract</span>
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-node">
+                  <span class="dot"></span><span class="label">Transmit</span>
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-node">
+                  <span class="dot"></span><span class="label">Silence</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-three" id="sectionThree" aria-labelledby="s3Title">
+    <div class="scene-anchor" aria-hidden="true"></div>
+
+    <div class="section-three-inner">
+      <div class="s3-header-arc" data-reveal>
+        <div class="s3-header-meta">
+          <span class="s3-header-meta-line"></span>
+          <span>Chapter 03</span>
+        </div>
+        <h2 class="s3-header-title" id="s3Title">Selected<br/><em>projects</em></h2>
+        <p class="s3-header-subtitle">
+          A curated arc of light studies, spatial experiments,
+          and refractive installations from 2024 to 2026.
+        </p>
+      </div>
+
+      <div class="arc-container" id="arcContainer">
+        <div class="arc-guideline outer" aria-hidden="true"></div>
+        <div class="arc-guideline inner" aria-hidden="true"></div>
+        <div class="arc-guideline center-dot" aria-hidden="true"></div>
+
+        <div class="arc-path">
+          <div class="capsule-track" id="capsuleTrack" aria-hidden="true"></div>
+        </div>
+
+        <div class="project-card" data-card data-index="0" role="button" tabindex="0" style="left: 8%; top: 52%;" aria-label="Project 1: Lattice - Spatial OS">
+          <div class="project-label"><svg viewBox="0 0 10 10" aria-hidden="true"><polygon points="2,1 9,5 2,9" /></svg>0:28–0:42</div>
+          <div class="project-connector"></div>
+          <img class="project-card-img" src="https://picsum.photos/id/1005/440/440" alt="Lattice project thumbnail" width="440" height="440" loading="lazy" />
+          <div class="project-card-overlay"></div>
+          <div class="project-card-info">
+            <div class="project-card-tag">Spatial OS</div>
+            <div class="project-card-num">N° 021</div>
+          </div>
+          <div class="project-card-arrow">→</div>
+        </div>
+
+        <div class="project-card" data-card data-index="1" role="button" tabindex="0" style="left: 28%; top: 22%;" aria-label="Project 2: Meridian - Brand Identity">
+          <div class="project-label"><svg viewBox="0 0 10 10" aria-hidden="true"><polygon points="2,1 9,5 2,9" /></svg>1:15–1:33</div>
+          <div class="project-connector"></div>
+          <img class="project-card-img" src="https://picsum.photos/id/1015/440/440" alt="Meridian project thumbnail" width="440" height="440" loading="lazy" />
+          <div class="project-card-overlay"></div>
+          <div class="project-card-info">
+            <div class="project-card-tag">Brand Identity</div>
+            <div class="project-card-num">N° 019</div>
+          </div>
+          <div class="project-card-arrow">→</div>
+        </div>
+
+        <div class="project-card" data-card data-index="2" role="button" tabindex="0" style="right: 28%; top: 22%;" aria-label="Project 3: Vesper - Installation">
+          <div class="project-label"><svg viewBox="0 0 10 10" aria-hidden="true"><polygon points="2,1 9,5 2,9" /></svg>2:07–2:21</div>
+          <div class="project-connector"></div>
+          <img class="project-card-img" src="https://picsum.photos/id/1043/440/440" alt="Vesper project thumbnail" width="440" height="440" loading="lazy" />
+          <div class="project-card-overlay"></div>
+          <div class="project-card-info">
+            <div class="project-card-tag">Installation</div>
+            <div class="project-card-num">N° 017</div>
+          </div>
+          <div class="project-card-arrow">→</div>
+        </div>
+
+        <div class="project-card" data-card data-index="3" role="button" tabindex="0" style="right: 8%; top: 52%;" aria-label="Project 4: Refraction Study">
+          <div class="project-label"><svg viewBox="0 0 10 10" aria-hidden="true"><polygon points="2,1 9,5 2,9" /></svg>3:12–3:29</div>
+          <div class="project-connector"></div>
+          <img class="project-card-img" src="https://picsum.photos/id/1062/440/440" alt="Refraction project thumbnail" width="440" height="440" loading="lazy" />
+          <div class="project-card-overlay"></div>
+          <div class="project-card-info">
+            <div class="project-card-tag">Light Study</div>
+            <div class="project-card-num">N° 014</div>
+          </div>
+          <div class="project-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="final-cta-arc" id="finalCtaArc">
+        <h3>Let’s compose<br/>something <em>quiet.</em></h3>
+        <p>We take on three projects per year. Each one begins with a conversation about the atmosphere you want to build.</p>
+        <div class="final-cta-row-arc">
+          <button class="btn btn-primary" type="button" aria-label="Start a project">Start a project <span class="arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn-ghost" type="button" aria-label="Read the process">Read the process</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-recognition" id="sectionRecognition" aria-labelledby="recognitionTitle">
+    <div class="recognition-inner">
+
+      <div class="recognition-header" data-reveal-group>
+        <div class="recognition-header-left" data-reveal-child>
+          <div class="recognition-eyebrow">Chapter 04 — Recognition</div>
+          <h2 class="recognition-headline" id="recognitionTitle">
+            <span class="line">Work that</span>
+            <span class="line">earned its</span>
+            <span class="line">place in the</span>
+            <span class="line"><span class="serif">canon.</span></span>
+          </h2>
+        </div>
+        <div class="recognition-header-right" data-reveal-child data-delay="0.15">
+          <p class="recognition-body">
+            Seven years of quiet obsession. <strong>Forty-eight awards</strong> from the
+            institutions we grew up reading. Not trophies on a shelf — but
+            proof that the frequency we've been tuning is the one the
+            industry has been searching for.
+          </p>
+          <div class="recognition-stats-row">
+            <div class="recognition-stat">
+              <div class="recognition-stat-value">48<span class="serif-suffix">awards</span></div>
+              <div class="recognition-stat-label">Since 2019</div>
+            </div>
+            <div class="recognition-stat">
+              <div class="recognition-stat-value">12<span class="serif-suffix">gold</span></div>
+              <div class="recognition-stat-label">Top honors</div>
+            </div>
+            <div class="recognition-stat">
+              <div class="recognition-stat-value">34<span class="serif-suffix">press</span></div>
+              <div class="recognition-stat-label">Features</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="press-marquee-section">
+        <div class="press-marquee-label">
+          <div class="press-marquee-label-text">Featured in</div>
+          <div class="press-marquee-count">34 Publications · 12 Countries</div>
+        </div>
+        <div class="press-track-wrap">
+          <div class="press-track" id="pressTrack">
+            <div class="press-logo serif-logo">Dezeen</div>
+            <div class="press-logo thin-logo">It's Nice That</div>
+            <div class="press-logo">Eye <span class="slash">/</span> on <span class="slash">/</span> Design</div>
+            <div class="press-logo mono-logo">Wallpaper*</div>
+            <div class="press-logo serif-logo">The Brand Identity</div>
+            <div class="press-logo thin-logo">SiteInspire</div>
+            <div class="press-logo">Awwwards<span class="dot"></span></div>
+            <div class="press-logo mono-logo">CSS Awards</div>
+            <div class="press-logo serif-logo">Communication Arts</div>
+            <div class="press-logo thin-logo">Design Week</div>
+            <div class="press-logo">Fast Company</div>
+            <div class="press-logo mono-logo">Wired</div>
+
+            <div class="press-logo serif-logo">Dezeen</div>
+            <div class="press-logo thin-logo">It's Nice That</div>
+            <div class="press-logo">Eye <span class="slash">/</span> on <span class="slash">/</span> Design</div>
+            <div class="press-logo mono-logo">Wallpaper*</div>
+            <div class="press-logo serif-logo">The Brand Identity</div>
+            <div class="press-logo thin-logo">SiteInspire</div>
+            <div class="press-logo">Awwwards<span class="dot"></span></div>
+            <div class="press-logo mono-logo">CSS Awards</div>
+            <div class="press-logo serif-logo">Communication Arts</div>
+            <div class="press-logo thin-logo">Design Week</div>
+            <div class="press-logo">Fast Company</div>
+            <div class="press-logo mono-logo">Wired</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="awards-section" data-reveal-group>
+        <div class="awards-section-label">
+          <h3 class="awards-section-title">Selected <span class="serif">accolades</span></h3>
+          <div class="awards-section-meta">
+            <span class="live-dot"></span>
+            <span>2024 — 2026 · Updated live</span>
+          </div>
+        </div>
+
+        <div class="awards-grid">
+          <div class="award-card" data-reveal-child>
+            <div class="award-card-header">
+              <div class="award-year">2026</div>
+              <span class="award-pill gold">Yellow Pencil</span>
+            </div>
+            <div class="award-org">D&amp;AD <span class="serif-accent">Awards</span></div>
+            <div class="award-details">
+              <div class="award-category">Digital Design</div>
+              <div class="award-project">Lattice</div>
+            </div>
+          </div>
+
+          <div class="award-card" data-reveal-child data-delay="0.1">
+            <div class="award-card-header">
+              <div class="award-year">2026</div>
+              <span class="award-pill silver">Selected</span>
+            </div>
+            <div class="award-org">AIGA <span class="serif-accent">50 Books</span></div>
+            <div class="award-details">
+              <div class="award-category">Editorial</div>
+              <div class="award-project">Meridian</div>
+            </div>
+          </div>
+
+          <div class="award-card" data-reveal-child data-delay="0.2">
+            <div class="award-card-header">
+              <div class="award-year">2025</div>
+              <span class="award-pill gold">Gold Cube</span>
+            </div>
+            <div class="award-org">ADC <span class="serif-accent">98th Annual</span></div>
+            <div class="award-details">
+              <div class="award-category">Brand Identity</div>
+              <div class="award-project">Meridian</div>
+            </div>
+          </div>
+
+          <div class="award-card" data-reveal-child data-delay="0.3">
+            <div class="award-card-header">
+              <div class="award-year">2025</div>
+              <span class="award-pill green">Winner</span>
+            </div>
+            <div class="award-org">Dezeen <span class="serif-accent">Awards</span></div>
+            <div class="award-details">
+              <div class="award-category">Installation</div>
+              <div class="award-project">Vesper</div>
+            </div>
+          </div>
+
+          <div class="award-card" data-reveal-child data-delay="0.4">
+            <div class="award-card-header">
+              <div class="award-year">2025</div>
+              <span class="award-pill silver">Certificate</span>
+            </div>
+            <div class="award-org">TDC <span class="serif-accent">71</span></div>
+            <div class="award-details">
+              <div class="award-category">Typography</div>
+              <div class="award-project">Quiet Type</div>
+            </div>
+          </div>
+
+          <div class="award-card" data-reveal-child data-delay="0.5">
+            <div class="award-card-header">
+              <div class="award-year">2025</div>
+              <span class="award-pill green">Notable</span>
+            </div>
+            <div class="award-org">Brand New <span class="serif-accent">Awards</span></div>
+            <div class="award-details">
+              <div class="award-category">Identity</div>
+              <div class="award-project">Meridian</div>
+            </div>
+          </div>
+
+          <div class="award-card" data-reveal-child data-delay="0.6">
+            <div class="award-card-header">
+              <div class="award-year">2024</div>
+              <span class="award-pill gold">Winner</span>
+            </div>
+            <div class="award-org">Webby <span class="serif-accent">Awards</span></div>
+            <div class="award-details">
+              <div class="award-category">Best Visual Design</div>
+              <div class="award-project">Lattice</div>
+            </div>
+          </div>
+
+          <div class="award-card" data-reveal-child data-delay="0.7">
+            <div class="award-card-header">
+              <div class="award-year">2024</div>
+              <span class="award-pill pink">FOTD</span>
+            </div>
+            <div class="award-org">FWA <span class="serif-accent">of the Day</span></div>
+            <div class="award-details">
+              <div class="award-category">Interactive</div>
+              <div class="award-project">Vesper</div>
+            </div>
+          </div>
+
+          <div class="award-card" data-reveal-child data-delay="0.8">
+            <div class="award-card-header">
+              <div class="award-year">2024</div>
+              <span class="award-pill silver">Shortlist</span>
+            </div>
+            <div class="award-org">Communication <span class="serif-accent">Arts</span></div>
+            <div class="award-details">
+              <div class="award-category">Interactive</div>
+              <div class="award-project">Lattice</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pullquote-section" data-reveal-group>
+        <div class="pullquote-inner">
+          <div class="pullquote-label" data-reveal-child>
+            <div class="pullquote-eyebrow">Featured Review</div>
+            <div class="pullquote-pub">Eye on Design</div>
+            <div class="pullquote-date">Issue 14 · Spring 2026</div>
+          </div>
+          <div class="pullquote-text-wrap" data-reveal-child data-delay="0.15">
+            <span class="pullquote-mark">“</span>
+            <p class="pullquote-text">
+              Lumen doesn’t follow trends. They set the <em>frequency</em>
+              that everyone else eventually tunes into. Their work sits at
+              the precise intersection where rigor meets poetry — and it’s
+              quietly reshaping what we expect from <em>digital craft</em>.
+            </p>
+            <div class="pullquote-author">Meg Miller · Senior Editor, AIGA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="recognition-footer" data-reveal-group>
+        <div class="recognition-footer-item" data-reveal-child>
+          <div class="recognition-footer-label">Awards</div>
+          <div class="recognition-footer-number">48<span class="italic">total</span></div>
+          <div class="recognition-footer-desc">Across seven disciplines, twelve countries, four continents.</div>
+        </div>
+        <div class="recognition-footer-item" data-reveal-child data-delay="0.1">
+          <div class="recognition-footer-label">Countries</div>
+          <div class="recognition-footer-number">12<span class="italic">nations</span></div>
+          <div class="recognition-footer-desc">Recognized in Berlin, Tokyo, New York, London and beyond.</div>
+        </div>
+        <div class="recognition-footer-item" data-reveal-child data-delay="0.2">
+          <div class="recognition-footer-label">Studios</div>
+          <div class="recognition-footer-number">3<span class="italic">cities</span></div>
+          <div class="recognition-footer-desc">Berlin, Tokyo, and a roving satellite that follows the light.</div>
+        </div>
+        <div class="recognition-footer-item" data-reveal-child data-delay="0.3">
+          <div class="recognition-footer-label">Obsession</div>
+          <div class="recognition-footer-number">1<span class="italic">singular</span></div>
+          <div class="recognition-footer-desc">The quiet architecture of light, form and silence.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="siteFooter" aria-labelledby="footerBrand">
+
+  <div class="footer-manifesto">
+    <div class="footer-manifesto-eyebrow">Manifesto · 2026</div>
+    <p class="footer-manifesto-text">
+      We don't design interfaces.<br/>
+      We compose <em>frequencies</em> —<br/>
+      where light meets intention,<br/>
+      and silence becomes <em>structure</em>.
+    </p>
+    <div class="footer-manifesto-author">Lumen&nbsp;Studio</div>
+  </div>
+
+  <div class="footer-marquee-section">
+    <div class="marquee-section-header">
+      <div>
+        <h2 class="marquee-section-title">Featured <em>works</em></h2>
+      </div>
+      <div class="marquee-section-meta">
+        <span class="count">24</span>
+        <span>Selected projects</span>
+        <span>2024 — 2026</span>
+      </div>
+    </div>
+
+    <div class="footer-ribbon" aria-hidden="true">
+      <div class="ribbon-pause-indicator"></div>
+      <div class="ribbon-track" id="ribbonTrack">
+        <div class="ribbon-card ratio-portrait" style="--rot: -9deg;">
+          <img src="https://picsum.photos/id/1005/480/640" alt="" width="480" height="640" loading="lazy" />
+          <span class="ribbon-card-meta">N° 001 · Portrait</span>
+        </div>
+        <div class="ribbon-card ratio-landscape" style="--rot: 6deg;">
+          <img src="https://picsum.photos/id/1015/720/540" alt="" width="720" height="540" loading="lazy" />
+          <span class="ribbon-card-meta">N° 002 · Landscape</span>
+        </div>
+        <div class="ribbon-card ratio-square" style="--rot: -11deg;">
+          <img src="https://picsum.photos/id/1025/560/560" alt="" width="560" height="560" loading="lazy" />
+          <span class="ribbon-card-meta">N° 003 · Square</span>
+        </div>
+        <div class="ribbon-card ratio-portrait" style="--rot: 4deg;">
+          <img src="https://picsum.photos/id/1027/480/640" alt="" width="480" height="640" loading="lazy" />
+          <span class="ribbon-card-meta">N° 004 · Portrait</span>
+        </div>
+        <div class="ribbon-card ratio-wide" style="--rot: 8deg;">
+          <img src="https://picsum.photos/id/1043/840/520" alt="" width="840" height="520" loading="lazy" />
+          <span class="ribbon-card-meta">N° 005 · Wide</span>
+        </div>
+        <div class="ribbon-card ratio-tall" style="--rot: -7deg;">
+          <img src="https://picsum.photos/id/1062/440/680" alt="" width="440" height="680" loading="lazy" />
+          <span class="ribbon-card-meta">N° 006 · Tall</span>
+        </div>
+        <div class="ribbon-card ratio-square" style="--rot: 10deg;">
+          <img src="https://picsum.photos/id/1074/560/560" alt="" width="560" height="560" loading="lazy" />
+          <span class="ribbon-card-meta">N° 007 · Square</span>
+        </div>
+        <div class="ribbon-card ratio-landscape" style="--rot: -5deg;">
+          <img src="https://picsum.photos/id/1080/720/540" alt="" width="720" height="540" loading="lazy" />
+          <span class="ribbon-card-meta">N° 008 · Landscape</span>
+        </div>
+        <div class="ribbon-card ratio-portrait" style="--rot: 8deg;">
+          <img src="https://picsum.photos/id/1084/480/640" alt="" width="480" height="640" loading="lazy" />
+          <span class="ribbon-card-meta">N° 009 · Portrait</span>
+        </div>
+        <div class="ribbon-card ratio-landscape" style="--rot: -12deg;">
+          <img src="https://picsum.photos/id/1069/720/540" alt="" width="720" height="540" loading="lazy" />
+          <span class="ribbon-card-meta">N° 010 · Landscape</span>
+        </div>
+        <div class="ribbon-card ratio-tall" style="--rot: 3deg;">
+          <img src="https://picsum.photos/id/1050/440/680" alt="" width="440" height="680" loading="lazy" />
+          <span class="ribbon-card-meta">N° 011 · Tall</span>
+        </div>
+        <div class="ribbon-card ratio-square" style="--rot: -6deg;">
+          <img src="https://picsum.photos/id/1035/560/560" alt="" width="560" height="560" loading="lazy" />
+          <span class="ribbon-card-meta">N° 012 · Square</span>
+        </div>
+
+        <div class="ribbon-card ratio-portrait" style="--rot: -9deg;">
+          <img src="https://picsum.photos/id/1005/480/640" alt="" width="480" height="640" loading="lazy" />
+          <span class="ribbon-card-meta">N° 001 · Portrait</span>
+        </div>
+        <div class="ribbon-card ratio-landscape" style="--rot: 6deg;">
+          <img src="https://picsum.photos/id/1015/720/540" alt="" width="720" height="540" loading="lazy" />
+          <span class="ribbon-card-meta">N° 002 · Landscape</span>
+        </div>
+        <div class="ribbon-card ratio-square" style="--rot: -11deg;">
+          <img src="https://picsum.photos/id/1025/560/560" alt="" width="560" height="560" loading="lazy" />
+          <span class="ribbon-card-meta">N° 003 · Square</span>
+        </div>
+        <div class="ribbon-card ratio-portrait" style="--rot: 4deg;">
+          <img src="https://picsum.photos/id/1027/480/640" alt="" width="480" height="640" loading="lazy" />
+          <span class="ribbon-card-meta">N° 004 · Portrait</span>
+        </div>
+        <div class="ribbon-card ratio-wide" style="--rot: 8deg;">
+          <img src="https://picsum.photos/id/1043/840/520" alt="" width="840" height="520" loading="lazy" />
+          <span class="ribbon-card-meta">N° 005 · Wide</span>
+        </div>
+        <div class="ribbon-card ratio-tall" style="--rot: -7deg;">
+          <img src="https://picsum.photos/id/1062/440/680" alt="" width="440" height="680" loading="lazy" />
+          <span class="ribbon-card-meta">N° 006 · Tall</span>
+        </div>
+        <div class="ribbon-card ratio-square" style="--rot: 10deg;">
+          <img src="https://picsum.photos/id/1074/560/560" alt="" width="560" height="560" loading="lazy" />
+          <span class="ribbon-card-meta">N° 007 · Square</span>
+        </div>
+        <div class="ribbon-card ratio-landscape" style="--rot: -5deg;">
+          <img src="https://picsum.photos/id/1080/720/540" alt="" width="720" height="540" loading="lazy" />
+          <span class="ribbon-card-meta">N° 008 · Landscape</span>
+        </div>
+        <div class="ribbon-card ratio-portrait" style="--rot: 8deg;">
+          <img src="https://picsum.photos/id/1084/480/640" alt="" width="480" height="640" loading="lazy" />
+          <span class="ribbon-card-meta">N° 009 · Portrait</span>
+        </div>
+        <div class="ribbon-card ratio-landscape" style="--rot: -12deg;">
+          <img src="https://picsum.photos/id/1069/720/540" alt="" width="720" height="540" loading="lazy" />
+          <span class="ribbon-card-meta">N° 010 · Landscape</span>
+        </div>
+        <div class="ribbon-card ratio-tall" style="--rot: 3deg;">
+          <img src="https://picsum.photos/id/1050/440/680" alt="" width="440" height="680" loading="lazy" />
+          <span class="ribbon-card-meta">N° 011 · Tall</span>
+        </div>
+        <div class="ribbon-card ratio-square" style="--rot: -6deg;">
+          <img src="https://picsum.photos/id/1035/560/560" alt="" width="560" height="560" loading="lazy" />
+          <span class="ribbon-card-meta">N° 012 · Square</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-cta-section" id="footerCta">
+    <div class="footer-cta-badge">Accepting new projects · Q3 2026</div>
+    <h2 class="footer-cta-title">Let’s build<br/>something <em>extraordinary</em></h2>
+    <p class="footer-cta-subtitle">
+      We partner with visionary brands and ambitious founders to craft digital experiences
+      that transcend the ordinary. Only three projects per year — because excellence requires focus.
+    </p>
+    <div class="footer-cta-row">
+      <a href="mailto:studio@lumen.earth" class="btn-cta btn-cta-primary">
+        Start a conversation
+        <span class="arrow-cta" aria-hidden="true">→</span>
+      </a>
+      <a href="#" class="btn-cta btn-cta-ghost">View our process</a>
+    </div>
+  </div>
+
+  <div class="footer-contact-row">
+    <div class="contact-block">
+      <div class="contact-block-label">Email</div>
+      <div class="contact-block-value">
+        <a href="mailto:studio@lumen.earth">studio@lumen.earth</a>
+      </div>
+      <div class="contact-block-sub">
+        Press inquiries<br/>
+        <a href="mailto:press@lumen.earth">press@lumen.earth</a>
+      </div>
+    </div>
+    <div class="contact-block">
+      <div class="contact-block-label">Berlin Studio</div>
+      <div class="contact-block-value">
+        Torstraße 114<br/>
+        10119 Berlin, DE
+      </div>
+      <div class="location-clock">
+        <span id="berlinClock">00:00:00 CET</span>
+      </div>
+    </div>
+    <div class="contact-block">
+      <div class="contact-block-label">Tokyo Atelier</div>
+      <div class="contact-block-value">
+        3-14-1 Roppongi<br/>
+        Minato-ku, Tokyo 106-0032
+      </div>
+      <div class="location-clock">
+        <span id="tokyoClock">00:00:00 JST</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-nav">
+    <div class="footer-nav-inner">
+      <div class="footer-col footer-col-brand">
+        <div class="footer-brand-name">
+          <span class="footer-brand-mark" aria-hidden="true"></span>
+          <span>Lumen&nbsp;/&nbsp;Studio</span>
+        </div>
+        <p class="footer-brand-tagline">A quiet architecture of light, form and silence. Composing frequencies for visionary brands since 2019.</p>
+        <div class="footer-brand-status">Available Q3 2026</div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-heading">Studio</h3>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Manifesto</a></li>
+          <li><a href="#">Careers <span class="new-tag">Hiring</span></a></li>
+          <li><a href="#">Press kit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-heading">Work</h3>
+        <ul>
+          <li><a href="#">Case studies</a></li>
+          <li><a href="#">Installations</a></li>
+          <li><a href="#">Brand systems</a></li>
+          <li><a href="#">Experiments</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-heading">Resources</h3>
+        <ul>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">Podcast <span class="new-tag">New</span></a></li>
+          <li><a href="#">Figma plugins</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-heading">Connect</h3>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Are.na</a></li>
+          <li><a href="#">Read.cv</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-brand">
+    <div class="footer-brand-meta">Est.&nbsp;2019 · Berlin / Tokyo</div>
+    <h2 class="footer-brand-title" id="footerBrand">Lumen</h2>
+    <p class="footer-brand-subtitle">
+      A design practice at the intersection of <em>light</em>,
+      spatial computing and narrative form.
+    </p>
+  </div>
+
+  <div class="footer-legal">
+    <div class="footer-legal-left">
+      <span class="footer-legal-text">© 2026 Lumen Studio</span>
+      <div class="footer-legal-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+        <a href="#">Imprint</a>
+      </div>
+    </div>
+    <div class="footer-legal-right">
+      <button class="footer-legal-lang" aria-label="Change language">
+        🌐 EN / DE / JP
+      </button>
+      <div class="footer-legal-text" style="opacity: 0.5;">
+        v4.2.1
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<div class="scroll-indicator visible" id="scrollIndicator" aria-hidden="true">
+  <span>Scroll</span>
+  <div class="line"></div>
+</div>
+
+<div class="side-label" aria-hidden="true">Lumen / Studio — MMXXVI</div>
+
+<div class="stats" id="statsBar" aria-label="Live scene telemetry">
+  <div class="stat">
+    <span class="stat-label">Freq</span>
+    <span class="stat-value" id="stat-freq">432.00 Hz</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">IoR</span>
+    <span class="stat-value" id="stat-ref">1.480</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Phase</span>
+    <span class="stat-value" id="stat-phase">● Live</span>
+  </div>
+</div>
+
+<div class="badge" id="badgeEl" aria-hidden="true">
+  <span class="dot"></span>
+  <span>Study 01 / Live</span>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
